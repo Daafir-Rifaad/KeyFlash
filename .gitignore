@@ -1,0 +1,48 @@
+# Binary files (compiled outputs)
+/bin/
+/*.dll
+/*.exe
+/*.pdb
+
+# Intermediate build artifacts
+/obj/
+
+# NuGet package cache
+/.nuget/packages/
+/*.*.nupkg
+
+# Visual Studio solution file metadata (.vs folder)
+.vs/
+
+# Backup and temporary files
+*.bak
+*.tmp
+~*
+.swp
+
+# Editor-specific files (VS Code, JetBrains, etc.)
+.idea/
+.vscode/settings.json
+.vscode/extensions.json
+.vscode/tasks.json
+.vscode/keybindings.json
+.vscode/launch.json
+.vscode/c_cpp_properties.json
+
+# macOS
+.DS_Store
+
+# Windows Temp files
+Thumbs.db
+ehthumbsdb.xml
+
+# Environment and secrets (DO NOT COMMIT)
+.env
+*.pem
+*.key
+
+# Build output for .NET Core / 5+
+publish/
+
+# Git LFS
+.gitattributes
