@@ -4,8 +4,8 @@ Keyflash is an open-source Windows utility developed in C#. It is specifically e
 
 This program functions as a feedback layer, translating input signals into immediate visual responses to enhance user interaction and provide real-time operational indication.
 
-![Keyflash Screenshot 1](Resources/Screeshot1.png)
-![Keyflash Screenshot 2](Resources/Screeshot2.png)
+![Keyflash Screenshot 1](Resources/Screenshot1.png)
+![Keyflash Screenshot 2](Resources/Screenshot2.png)
 
 ## Core Functionality & Features
 
