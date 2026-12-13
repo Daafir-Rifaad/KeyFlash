@@ -16,17 +16,17 @@ internal sealed class MainForm : Form
     private readonly AppSettings _settings;
     private readonly bool _launchedForStartup;
     private readonly NotifyIcon _trayIcon;
-    private readonly AuroraCheckBox _flashCheckbox;
-    private readonly AuroraCheckBox _ignoreHeldCheckbox;
-    private readonly AuroraCheckBox _startupCheckbox;
-    private readonly AuroraCheckBox _silentStartCheckbox;
-    private readonly AuroraCheckBox _energyDriverCheckbox;
-    private readonly AuroraCheckBox _wmiCheckbox;
-    private readonly AuroraSlider _durationSlider;
-    private readonly AuroraValueBox _durationValue;
+    private readonly KeyflashCheckBox _flashCheckbox;
+    private readonly KeyflashCheckBox _ignoreHeldCheckbox;
+    private readonly KeyflashCheckBox _startupCheckbox;
+    private readonly KeyflashCheckBox _silentStartCheckbox;
+    private readonly KeyflashCheckBox _energyDriverCheckbox;
+    private readonly KeyflashCheckBox _wmiCheckbox;
+    private readonly KeyflashSlider _durationSlider;
+    private readonly KeyflashValueBox _durationValue;
     private readonly Label _statusLabel;
-    private readonly AuroraButton _testButton;
-    private readonly AuroraButton _reconnectButton;
+    private readonly KeyflashButton _testButton;
+    private readonly KeyflashButton _reconnectButton;
     private readonly System.Windows.Forms.Timer _startupTimer;
     private readonly System.Windows.Forms.Timer _healthTimer;
     private readonly Bitmap _appMarkImage;
@@ -55,8 +55,8 @@ internal sealed class MainForm : Form
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
-        BackColor = AuroraPalette.Canvas;
-        ForeColor = AuroraPalette.Text;
+        BackColor = KeyflashPalette.Canvas;
+        ForeColor = KeyflashPalette.Text;
         Font = new Font("Space Grotesk", 10f, FontStyle.Regular);
         DoubleBuffered = true;
 
@@ -67,8 +67,8 @@ internal sealed class MainForm : Form
             InitialDelay = 350,
             ReshowDelay = 100,
             AutoPopDelay = 5000,
-            BackColor = AuroraPalette.SurfaceRaised,
-            ForeColor = AuroraPalette.Text
+            BackColor = KeyflashPalette.SurfaceRaised,
+            ForeColor = KeyflashPalette.Text
         };
         try
         {
@@ -84,11 +84,11 @@ internal sealed class MainForm : Form
         var chrome = CreateChrome();
         Controls.Add(chrome);
 
-        var identityPanel = new AuroraPanel
+        var identityPanel = new KeyflashPanel
         {
             Bounds = new Rectangle(26, 58, 548, 148)
         };
-        var brandBadge = new AuroraBrandBadge
+        var brandBadge = new KeyflashBrandBadge
         {
             Bounds = new Rectangle(20, 14, 120, 120),
             Image = _appMarkImage,
@@ -97,13 +97,13 @@ internal sealed class MainForm : Form
         var identityDivider = new Panel
         {
             Bounds = new Rectangle(165, 24, 1, 100),
-            BackColor = AuroraPalette.BorderSoft
+            BackColor = KeyflashPalette.BorderSoft
         };
         var creditLead = new Label
         {
             Text = "Build & Design by",
             UseMnemonic = false,
-            ForeColor = AuroraPalette.Muted,
+            ForeColor = KeyflashPalette.Muted,
             BackColor = Color.Transparent,
             Font = new Font("Space Grotesk", 9.2f),
             Location = new Point(192, 27),
@@ -112,7 +112,7 @@ internal sealed class MainForm : Form
         var authorName = new Label
         {
             Text = "Rifaad Daafir",
-            ForeColor = AuroraPalette.Text,
+            ForeColor = KeyflashPalette.Text,
             BackColor = Color.Transparent,
             Font = new Font("Space Grotesk SemiBold", 16f, FontStyle.Bold),
             Location = new Point(190, 49),
@@ -132,7 +132,7 @@ internal sealed class MainForm : Form
         _flashCheckbox = CreateCheckBox("Flash", new Rectangle(24, 48, 210, 30), _settings.FlashingEnabled);
         _ignoreHeldCheckbox = CreateCheckBox("Ignore on held", new Rectangle(272, 48, 230, 30), _settings.IgnoreHeldKeyRepeats);
         var durationLabel = CreateFieldLabel("Flash duration", new Point(24, 101));
-        _durationSlider = new AuroraSlider
+        _durationSlider = new KeyflashSlider
         {
             Location = new Point(20, 135),
             Width = 378,
@@ -140,7 +140,7 @@ internal sealed class MainForm : Form
             Maximum = 120,
             Value = _settings.PulseMilliseconds
         };
-        _durationValue = new AuroraValueBox
+        _durationValue = new KeyflashValueBox
         {
             Location = new Point(424, 133),
             Minimum = 15,
@@ -167,7 +167,7 @@ internal sealed class MainForm : Form
         _statusLabel = new Label
         {
             Text = _launchedForStartup ? "Waiting for Lenovo services…" : "Initializing…",
-            ForeColor = AuroraPalette.Muted,
+            ForeColor = KeyflashPalette.Muted,
             BackColor = Color.Transparent,
             Font = new Font("Space Grotesk", 9.2f),
             Location = new Point(32, 718),
@@ -180,7 +180,7 @@ internal sealed class MainForm : Form
         _testButton.Enabled = false;
         Controls.AddRange([_statusLabel, _reconnectButton, _testButton]);
 
-        var windowFrame = new AuroraWindowFrame
+        var windowFrame = new KeyflashWindowFrame
         {
             Bounds = ClientRectangle,
             Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right
@@ -201,8 +201,8 @@ internal sealed class MainForm : Form
 
         var trayMenu = new ContextMenuStrip
         {
-            BackColor = AuroraPalette.SurfaceRaised,
-            ForeColor = AuroraPalette.Text,
+            BackColor = KeyflashPalette.SurfaceRaised,
+            ForeColor = KeyflashPalette.Text,
             ShowImageMargin = false
         };
         trayMenu.Items.Add("Open LOQ KeyFlash", null, (_, _) => ShowFromTray());
@@ -244,14 +244,14 @@ internal sealed class MainForm : Form
         {
             Dock = DockStyle.Top,
             Height = 42,
-            BackColor = AuroraPalette.Chrome
+            BackColor = KeyflashPalette.Chrome
         };
         chrome.MouseDown += BeginWindowDrag;
 
         var title = new Label
         {
             Text = "LOQ KeyFlash",
-            ForeColor = AuroraPalette.Text,
+            ForeColor = KeyflashPalette.Text,
             BackColor = Color.Transparent,
             Font = new Font("Space Grotesk Medium", 9.2f, FontStyle.Bold),
             Location = new Point(16, 0),
@@ -282,14 +282,14 @@ internal sealed class MainForm : Form
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);
-        MechaScribePainter.Draw(e.Graphics, ClientRectangle);
+        KeyflashFramePainter.Draw(e.Graphics, ClientRectangle);
     }
 
     protected override void OnResize(EventArgs e)
     {
         base.OnResize(e);
-        using var path = AuroraGeometry.CutPath(ClientRectangle,
-            AuroraGeometry.CutDepth(ClientRectangle, 24, 4));
+        using var path = KeyflashGeometry.CutPath(ClientRectangle,
+            KeyflashGeometry.CutDepth(ClientRectangle, 24, 4));
         Region = new Region(path);
     }
 
@@ -667,7 +667,7 @@ internal sealed class MainForm : Form
     private void SetStatus(string text, bool isError)
     {
         _statusLabel.Text = text;
-        _statusLabel.ForeColor = isError ? AuroraPalette.Danger : AuroraPalette.Muted;
+        _statusLabel.ForeColor = isError ? KeyflashPalette.Danger : KeyflashPalette.Muted;
         _trayIcon.Text = text.Length <= 63 ? text : "LOQ KeyFlash";
     }
 
@@ -676,22 +676,22 @@ internal sealed class MainForm : Form
         try { _settings.Save(); } catch { }
     }
 
-    private static AuroraPanel CreateSection(string title, Rectangle bounds)
+    private static KeyflashPanel CreateSection(string title, Rectangle bounds)
     {
-        var panel = new AuroraPanel { Bounds = bounds };
+        var panel = new KeyflashPanel { Bounds = bounds };
         panel.Controls.Add(new Label
         {
             Text = title,
             Location = new Point(24, 16),
             AutoSize = true,
-            ForeColor = AuroraPalette.Accent,
+            ForeColor = KeyflashPalette.Accent,
             BackColor = Color.Transparent,
             Font = new Font("Space Grotesk Medium", 9.2f, FontStyle.Bold)
         });
         return panel;
     }
 
-    private static AuroraCheckBox CreateCheckBox(string text, Rectangle bounds, bool isChecked) => new()
+    private static KeyflashCheckBox CreateCheckBox(string text, Rectangle bounds, bool isChecked) => new()
     {
         Text = text,
         Bounds = bounds,
@@ -703,12 +703,12 @@ internal sealed class MainForm : Form
         Text = text,
         Location = location,
         AutoSize = true,
-        ForeColor = AuroraPalette.Muted,
+        ForeColor = KeyflashPalette.Muted,
         BackColor = Color.Transparent,
         Font = new Font("Space Grotesk", 9f)
     };
 
-    private static AuroraButton CreateButton(string text, Rectangle bounds) => new()
+    private static KeyflashButton CreateButton(string text, Rectangle bounds) => new()
     {
         Text = text,
         Bounds = bounds

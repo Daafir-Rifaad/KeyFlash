@@ -2,9 +2,9 @@ using System.Drawing.Drawing2D;
 
 namespace LoqKeyFlash.UI;
 
-internal static class AuroraPalette
+internal static class KeyflashPalette
 {
-    // AURORA catalog dark tokens: neutral graphite only, with red reserved for danger.
+    // Keyflash dark palette: neutral graphite only, with red reserved for danger.
     public static readonly Color Canvas = Color.FromArgb(5, 5, 5);
     public static readonly Color Chrome = Color.FromArgb(8, 8, 8);
     public static readonly Color Surface = Color.FromArgb(11, 11, 11);
@@ -18,11 +18,11 @@ internal static class AuroraPalette
     public static readonly Color AccentDim = Color.FromArgb(101, 101, 97);
     public static readonly Color Danger = Color.FromArgb(166, 70, 70);
     public static readonly Color DangerHover = Color.FromArgb(184, 78, 78);
-    public static readonly Color Scribe = Color.FromArgb(112, 80, 80, 80);
-    public static readonly Color ScribeStrong = Color.FromArgb(155, 92, 92, 92);
+    public static readonly Color EtchSoft = Color.FromArgb(112, 80, 80, 80);
+    public static readonly Color EtchStrong = Color.FromArgb(155, 92, 92, 92);
 }
 
-internal static class AuroraGeometry
+internal static class KeyflashGeometry
 {
     public static int CutDepth(Rectangle rectangle, int maximum = 18, int minimum = 3)
     {
@@ -79,9 +79,9 @@ internal static class BrandAssets
     }
 }
 
-internal sealed class AuroraPanel : Panel
+internal sealed class KeyflashPanel : Panel
 {
-    public AuroraPanel()
+    public KeyflashPanel()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                  ControlStyles.ResizeRedraw | ControlStyles.UserPaint |
@@ -92,22 +92,22 @@ internal sealed class AuroraPanel : Panel
     protected override void OnPaintBackground(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = AuroraGeometry.CutPath(ClientRectangle, AuroraGeometry.CutDepth(ClientRectangle));
-        using var fill = new SolidBrush(AuroraPalette.Surface);
+        using var path = KeyflashGeometry.CutPath(ClientRectangle, KeyflashGeometry.CutDepth(ClientRectangle));
+        using var fill = new SolidBrush(KeyflashPalette.Surface);
         e.Graphics.FillPath(fill, path);
     }
 
     protected override void OnPaint(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        var cut = AuroraGeometry.CutDepth(ClientRectangle);
+        var cut = KeyflashGeometry.CutDepth(ClientRectangle);
         var borderBounds = Rectangle.Inflate(ClientRectangle, -1, -1);
-        using var path = AuroraGeometry.CutPath(borderBounds, Math.Max(3, cut - 1));
-        using var border = new Pen(AuroraPalette.Border, 1.15f);
+        using var path = KeyflashGeometry.CutPath(borderBounds, Math.Max(3, cut - 1));
+        using var border = new Pen(KeyflashPalette.Border, 1.15f);
         e.Graphics.DrawPath(border, path);
 
-        using var scribe = new Pen(AuroraPalette.ScribeStrong);
-        using var fine = new Pen(AuroraPalette.Scribe);
+        using var etchPen = new Pen(KeyflashPalette.EtchStrong);
+        using var fine = new Pen(KeyflashPalette.EtchSoft);
         var right = Width - 26;
         e.Graphics.DrawLines(fine, new Point[]
         {
@@ -123,8 +123,8 @@ internal sealed class AuroraPanel : Panel
             new Point(43, Height - 11),
             new Point(104, Height - 11)
         });
-        e.Graphics.DrawLine(scribe, cut + 4, 8, cut + 34, 8);
-        e.Graphics.DrawLine(scribe, Width - cut - 38, Height - 8, Width - cut - 4, Height - 8);
+        e.Graphics.DrawLine(etchPen, cut + 4, 8, cut + 34, 8);
+        e.Graphics.DrawLine(etchPen, Width - cut - 38, Height - 8, Width - cut - 4, Height - 8);
         e.Graphics.DrawRectangle(fine, Width - 32, 34, 5, 5);
         e.Graphics.DrawRectangle(fine, 18, Height - 39, 4, 4);
         base.OnPaint(e);
@@ -133,12 +133,12 @@ internal sealed class AuroraPanel : Panel
     protected override void OnResize(EventArgs eventargs)
     {
         base.OnResize(eventargs);
-        using var path = AuroraGeometry.CutPath(ClientRectangle, AuroraGeometry.CutDepth(ClientRectangle));
+        using var path = KeyflashGeometry.CutPath(ClientRectangle, KeyflashGeometry.CutDepth(ClientRectangle));
         Region = new Region(path);
     }
 }
 
-internal sealed class AuroraBrandBadge : Control
+internal sealed class KeyflashBrandBadge : Control
 {
     private Image? _image;
 
@@ -152,7 +152,7 @@ internal sealed class AuroraBrandBadge : Control
         }
     }
 
-    public AuroraBrandBadge()
+    public KeyflashBrandBadge()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                  ControlStyles.ResizeRedraw | ControlStyles.UserPaint |
@@ -164,9 +164,9 @@ internal sealed class AuroraBrandBadge : Control
     protected override void OnPaintBackground(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = AuroraGeometry.CutPath(ClientRectangle,
-            AuroraGeometry.CutDepth(ClientRectangle, 15, 6));
-        using var fill = new SolidBrush(AuroraPalette.Canvas);
+        using var path = KeyflashGeometry.CutPath(ClientRectangle,
+            KeyflashGeometry.CutDepth(ClientRectangle, 15, 6));
+        using var fill = new SolidBrush(KeyflashPalette.Canvas);
         e.Graphics.FillPath(fill, path);
     }
 
@@ -174,15 +174,15 @@ internal sealed class AuroraBrandBadge : Control
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
-        var cut = AuroraGeometry.CutDepth(ClientRectangle, 15, 6);
+        var cut = KeyflashGeometry.CutDepth(ClientRectangle, 15, 6);
         var outerBounds = Rectangle.Inflate(ClientRectangle, -1, -1);
-        using var outerPath = AuroraGeometry.CutPath(outerBounds, Math.Max(5, cut - 1));
-        using var outerPen = new Pen(AuroraPalette.Border, 1.15f);
+        using var outerPath = KeyflashGeometry.CutPath(outerBounds, Math.Max(5, cut - 1));
+        using var outerPen = new Pen(KeyflashPalette.Border, 1.15f);
         e.Graphics.DrawPath(outerPen, outerPath);
 
         var innerBounds = Rectangle.Inflate(ClientRectangle, -6, -6);
-        using var innerPath = AuroraGeometry.CutPath(innerBounds, Math.Max(4, cut - 2));
-        using var innerPen = new Pen(AuroraPalette.BorderSoft);
+        using var innerPath = KeyflashGeometry.CutPath(innerBounds, Math.Max(4, cut - 2));
+        using var innerPen = new Pen(KeyflashPalette.BorderSoft);
         e.Graphics.DrawPath(innerPen, innerPath);
 
         if (_image is not null)
@@ -194,10 +194,10 @@ internal sealed class AuroraBrandBadge : Control
             e.Graphics.DrawImage(_image, imageBounds);
         }
 
-        using var scribe = new Pen(AuroraPalette.ScribeStrong);
-        e.Graphics.DrawLine(scribe, cut + 3, 7, cut + 24, 7);
-        e.Graphics.DrawLine(scribe, Width - cut - 25, Height - 8, Width - cut - 4, Height - 8);
-        e.Graphics.DrawRectangle(scribe, Width - 18, 15, 4, 4);
+        using var etchPen = new Pen(KeyflashPalette.EtchStrong);
+        e.Graphics.DrawLine(etchPen, cut + 3, 7, cut + 24, 7);
+        e.Graphics.DrawLine(etchPen, Width - cut - 25, Height - 8, Width - cut - 4, Height - 8);
+        e.Graphics.DrawRectangle(etchPen, Width - 18, 15, 4, 4);
 
         base.OnPaint(e);
     }
@@ -205,17 +205,17 @@ internal sealed class AuroraBrandBadge : Control
     protected override void OnResize(EventArgs e)
     {
         base.OnResize(e);
-        using var path = AuroraGeometry.CutPath(ClientRectangle,
-            AuroraGeometry.CutDepth(ClientRectangle, 15, 6));
+        using var path = KeyflashGeometry.CutPath(ClientRectangle,
+            KeyflashGeometry.CutDepth(ClientRectangle, 15, 6));
         Region = new Region(path);
     }
 }
 
-internal sealed class AuroraCheckBox : CheckBox
+internal sealed class KeyflashCheckBox : CheckBox
 {
     private bool _hovered;
 
-    public AuroraCheckBox()
+    public KeyflashCheckBox()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                  ControlStyles.ResizeRedraw | ControlStyles.UserPaint |
@@ -225,7 +225,7 @@ internal sealed class AuroraCheckBox : CheckBox
         FlatStyle = FlatStyle.Flat;
         Cursor = Cursors.Hand;
         Font = new Font("Space Grotesk", 10f, FontStyle.Regular);
-        ForeColor = AuroraPalette.Text;
+        ForeColor = KeyflashPalette.Text;
         BackColor = Color.Transparent;
     }
 
@@ -246,21 +246,21 @@ internal sealed class AuroraCheckBox : CheckBox
     protected override void OnPaint(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        e.Graphics.Clear(AuroraPalette.Surface);
+        e.Graphics.Clear(KeyflashPalette.Surface);
 
         var box = new Rectangle(1, 5, 18, 18);
-        using var boxPath = AuroraGeometry.CutPath(box, 3);
+        using var boxPath = KeyflashGeometry.CutPath(box, 3);
         var fillColor = Checked
-            ? AuroraPalette.Text
-            : (_hovered ? AuroraPalette.SurfaceRaised : AuroraPalette.Canvas);
+            ? KeyflashPalette.Text
+            : (_hovered ? KeyflashPalette.SurfaceRaised : KeyflashPalette.Canvas);
         using var fill = new SolidBrush(fillColor);
-        using var border = new Pen(Checked ? AuroraPalette.Accent : AuroraPalette.Border);
+        using var border = new Pen(Checked ? KeyflashPalette.Accent : KeyflashPalette.Border);
         e.Graphics.FillPath(fill, boxPath);
         e.Graphics.DrawPath(border, boxPath);
 
         if (Checked)
         {
-            using var check = new Pen(AuroraPalette.Canvas, 1.8f)
+            using var check = new Pen(KeyflashPalette.Canvas, 1.8f)
             {
                 StartCap = LineCap.Round,
                 EndCap = LineCap.Round
@@ -273,20 +273,20 @@ internal sealed class AuroraCheckBox : CheckBox
             });
         }
 
-        var textColor = Enabled ? ForeColor : AuroraPalette.Muted;
+        var textColor = Enabled ? ForeColor : KeyflashPalette.Muted;
         TextRenderer.DrawText(e.Graphics, Text, Font,
             new Rectangle(30, 1, Width - 31, Height - 2), textColor,
             TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
 
         if (Focused && ShowFocusCues)
         {
-            using var focus = new Pen(AuroraPalette.AccentDim) { DashStyle = DashStyle.Dot };
+            using var focus = new Pen(KeyflashPalette.AccentDim) { DashStyle = DashStyle.Dot };
             e.Graphics.DrawRectangle(focus, 28, 3, Width - 30, Height - 7);
         }
     }
 }
 
-internal sealed class AuroraButton : Button
+internal sealed class KeyflashButton : Button
 {
     private readonly System.Windows.Forms.Timer _animationTimer;
     private float _hoverAmount;
@@ -295,7 +295,7 @@ internal sealed class AuroraButton : Button
 
     public bool IsDanger { get; set; }
 
-    public AuroraButton()
+    public KeyflashButton()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                  ControlStyles.ResizeRedraw | ControlStyles.UserPaint |
@@ -304,7 +304,7 @@ internal sealed class AuroraButton : Button
         FlatAppearance.BorderSize = 0;
         Cursor = Cursors.Hand;
         Font = new Font("Space Grotesk Medium", 8.8f, FontStyle.Bold);
-        ForeColor = AuroraPalette.Text;
+        ForeColor = KeyflashPalette.Text;
         BackColor = Color.Transparent;
         _animationTimer = new System.Windows.Forms.Timer { Interval = 16 };
         _animationTimer.Tick += (_, _) => Animate();
@@ -358,26 +358,26 @@ internal sealed class AuroraButton : Button
     {
         pevent.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
         pevent.Graphics.Clear(ResolveParentBackground());
-        var restingCut = AuroraGeometry.CutDepth(ClientRectangle, 12, 4);
-        using var fillPath = AuroraGeometry.CutPath(ClientRectangle, restingCut);
+        var restingCut = KeyflashGeometry.CutDepth(ClientRectangle, 12, 4);
+        using var fillPath = KeyflashGeometry.CutPath(ClientRectangle, restingCut);
 
         var borderBounds = Rectangle.Inflate(ClientRectangle, -1, -1);
-        using var borderPath = AuroraGeometry.CutPath(borderBounds, Math.Max(3, restingCut - 1));
+        using var borderPath = KeyflashGeometry.CutPath(borderBounds, Math.Max(3, restingCut - 1));
 
         var baseColor = IsDanger
-            ? AuroraPalette.Danger
-            : (Enabled ? AuroraPalette.SurfaceRaised : AuroraPalette.Surface);
+            ? KeyflashPalette.Danger
+            : (Enabled ? KeyflashPalette.SurfaceRaised : KeyflashPalette.Surface);
         var hoverColor = IsDanger
-            ? AuroraPalette.DangerHover
-            : (Enabled ? AuroraPalette.SurfaceHover : AuroraPalette.Surface);
-        var fillColor = AuroraGeometry.Mix(baseColor, hoverColor, _hoverAmount);
+            ? KeyflashPalette.DangerHover
+            : (Enabled ? KeyflashPalette.SurfaceHover : KeyflashPalette.Surface);
+        var fillColor = KeyflashGeometry.Mix(baseColor, hoverColor, _hoverAmount);
         if (_pressed)
-            fillColor = IsDanger ? Color.FromArgb(132, 49, 49) : AuroraPalette.Canvas;
+            fillColor = IsDanger ? Color.FromArgb(132, 49, 49) : KeyflashPalette.Canvas;
 
         using var fill = new SolidBrush(fillColor);
         var borderColor = IsDanger
-            ? AuroraGeometry.Mix(AuroraPalette.Danger, Color.White, 0.18f + _hoverAmount * 0.12f)
-            : AuroraGeometry.Mix(AuroraPalette.Border, AuroraPalette.AccentDim, _hoverAmount);
+            ? KeyflashGeometry.Mix(KeyflashPalette.Danger, Color.White, 0.18f + _hoverAmount * 0.12f)
+            : KeyflashGeometry.Mix(KeyflashPalette.Border, KeyflashPalette.AccentDim, _hoverAmount);
         using var border = new Pen(borderColor);
         pevent.Graphics.FillPath(fill, fillPath);
         pevent.Graphics.DrawPath(border, borderPath);
@@ -405,19 +405,19 @@ internal sealed class AuroraButton : Button
             }
             pevent.Graphics.DrawImage(Image, imageBounds);
             TextRenderer.DrawText(pevent.Graphics, Text, Font, labelBounds,
-                Enabled ? ForeColor : AuroraPalette.Muted,
+                Enabled ? ForeColor : KeyflashPalette.Muted,
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
         else
         {
             TextRenderer.DrawText(pevent.Graphics, Text, Font, textBounds,
-                Enabled ? (IsDanger ? Color.White : ForeColor) : AuroraPalette.Muted,
+                Enabled ? (IsDanger ? Color.White : ForeColor) : KeyflashPalette.Muted,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
 
         if (Focused && ShowFocusCues)
         {
-            using var focus = new Pen(IsDanger ? Color.White : AuroraPalette.Accent) { DashStyle = DashStyle.Dot };
+            using var focus = new Pen(IsDanger ? Color.White : KeyflashPalette.Accent) { DashStyle = DashStyle.Dot };
             pevent.Graphics.DrawRectangle(focus, 4, 4, Width - 9, Height - 9);
         }
     }
@@ -425,8 +425,8 @@ internal sealed class AuroraButton : Button
     protected override void OnResize(EventArgs e)
     {
         base.OnResize(e);
-        using var path = AuroraGeometry.CutPath(ClientRectangle,
-            AuroraGeometry.CutDepth(ClientRectangle, 12, 4));
+        using var path = KeyflashGeometry.CutPath(ClientRectangle,
+            KeyflashGeometry.CutDepth(ClientRectangle, 12, 4));
         Region = new Region(path);
     }
 
@@ -437,7 +437,7 @@ internal sealed class AuroraButton : Button
             if (control.BackColor.A == 255)
                 return control.BackColor;
         }
-        return AuroraPalette.Canvas;
+        return KeyflashPalette.Canvas;
     }
 
     protected override void Dispose(bool disposing)
@@ -448,7 +448,7 @@ internal sealed class AuroraButton : Button
     }
 }
 
-internal sealed class AuroraSlider : Control
+internal sealed class KeyflashSlider : Control
 {
     private int _minimum = 15;
     private int _maximum = 120;
@@ -491,7 +491,7 @@ internal sealed class AuroraSlider : Control
         }
     }
 
-    public AuroraSlider()
+    public KeyflashSlider()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                  ControlStyles.ResizeRedraw | ControlStyles.UserPaint | ControlStyles.Selectable |
@@ -552,7 +552,7 @@ internal sealed class AuroraSlider : Control
     protected override void OnPaint(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        e.Graphics.Clear(AuroraPalette.Surface);
+        e.Graphics.Clear(KeyflashPalette.Surface);
 
         const int inset = 9;
         var centerY = Height / 2;
@@ -560,12 +560,12 @@ internal sealed class AuroraSlider : Control
         var ratio = (_value - _minimum) / (double)(_maximum - _minimum);
         var thumbX = inset + (int)Math.Round(trackWidth * ratio);
 
-        using var inactive = new Pen(AuroraPalette.Border, 2f);
-        using var active = new Pen(AuroraPalette.Text, 2f);
+        using var inactive = new Pen(KeyflashPalette.Border, 2f);
+        using var active = new Pen(KeyflashPalette.Text, 2f);
         e.Graphics.DrawLine(inactive, inset, centerY, Width - inset, centerY);
         e.Graphics.DrawLine(active, inset, centerY, thumbX, centerY);
 
-        using var tick = new Pen(AuroraPalette.BorderSoft);
+        using var tick = new Pen(KeyflashPalette.BorderSoft);
         for (var i = 0; i <= 7; i++)
         {
             var x = inset + (int)Math.Round(trackWidth * (i / 7d));
@@ -573,19 +573,19 @@ internal sealed class AuroraSlider : Control
         }
 
         var thumb = new Rectangle(thumbX - 6, centerY - 8, 12, 16);
-        using var thumbPath = AuroraGeometry.CutPath(thumb, 3);
-        using var thumbFill = new SolidBrush(Focused || _dragging ? AuroraPalette.Accent : AuroraPalette.Text);
+        using var thumbPath = KeyflashGeometry.CutPath(thumb, 3);
+        using var thumbFill = new SolidBrush(Focused || _dragging ? KeyflashPalette.Accent : KeyflashPalette.Text);
         e.Graphics.FillPath(thumbFill, thumbPath);
 
         if (Focused && ShowFocusCues)
         {
-            using var focus = new Pen(AuroraPalette.AccentDim) { DashStyle = DashStyle.Dot };
+            using var focus = new Pen(KeyflashPalette.AccentDim) { DashStyle = DashStyle.Dot };
             e.Graphics.DrawRectangle(focus, 1, 2, Width - 3, Height - 5);
         }
     }
 }
 
-internal sealed class AuroraValueBox : UserControl
+internal sealed class KeyflashValueBox : UserControl
 {
     private readonly TextBox _textBox;
     private int _value;
@@ -610,7 +610,7 @@ internal sealed class AuroraValueBox : UserControl
         }
     }
 
-    public AuroraValueBox()
+    public KeyflashValueBox()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                  ControlStyles.ResizeRedraw | ControlStyles.UserPaint |
@@ -622,8 +622,8 @@ internal sealed class AuroraValueBox : UserControl
         _textBox = new TextBox
         {
             BorderStyle = BorderStyle.None,
-            BackColor = AuroraPalette.SurfaceRaised,
-            ForeColor = AuroraPalette.Text,
+            BackColor = KeyflashPalette.SurfaceRaised,
+            ForeColor = KeyflashPalette.Text,
             Font = new Font("Space Grotesk Medium", 10f, FontStyle.Bold),
             TextAlign = HorizontalAlignment.Center,
             Location = new Point(7, 8),
@@ -662,23 +662,23 @@ internal sealed class AuroraValueBox : UserControl
     protected override void OnPaintBackground(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var path = AuroraGeometry.CutPath(ClientRectangle, AuroraGeometry.CutDepth(ClientRectangle, 10, 4));
-        using var fill = new SolidBrush(AuroraPalette.SurfaceRaised);
+        using var path = KeyflashGeometry.CutPath(ClientRectangle, KeyflashGeometry.CutDepth(ClientRectangle, 10, 4));
+        using var fill = new SolidBrush(KeyflashPalette.SurfaceRaised);
         e.Graphics.FillPath(fill, path);
     }
 
     protected override void OnPaint(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        var cut = AuroraGeometry.CutDepth(ClientRectangle, 10, 4);
+        var cut = KeyflashGeometry.CutDepth(ClientRectangle, 10, 4);
         var borderBounds = Rectangle.Inflate(ClientRectangle, -1, -1);
-        using var path = AuroraGeometry.CutPath(borderBounds, Math.Max(3, cut - 1));
-        using var border = new Pen(_textBox.Focused ? AuroraPalette.AccentDim : AuroraPalette.Border);
+        using var path = KeyflashGeometry.CutPath(borderBounds, Math.Max(3, cut - 1));
+        using var border = new Pen(_textBox.Focused ? KeyflashPalette.AccentDim : KeyflashPalette.Border);
         e.Graphics.DrawPath(border, path);
         e.Graphics.DrawLine(border, 60, 6, 60, Height - 7);
         using var suffixFont = new Font("Space Grotesk", 8f);
         TextRenderer.DrawText(e.Graphics, "ms", suffixFont,
-            new Rectangle(63, 0, Width - 65, Height), AuroraPalette.Muted,
+            new Rectangle(63, 0, Width - 65, Height), KeyflashPalette.Muted,
             TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         base.OnPaint(e);
     }
@@ -686,14 +686,14 @@ internal sealed class AuroraValueBox : UserControl
     protected override void OnResize(EventArgs e)
     {
         base.OnResize(e);
-        using var path = AuroraGeometry.CutPath(ClientRectangle, AuroraGeometry.CutDepth(ClientRectangle, 10, 4));
+        using var path = KeyflashGeometry.CutPath(ClientRectangle, KeyflashGeometry.CutDepth(ClientRectangle, 10, 4));
         Region = new Region(path);
     }
 }
 
-internal sealed class AuroraWindowFrame : Control
+internal sealed class KeyflashWindowFrame : Control
 {
-    public AuroraWindowFrame()
+    public KeyflashWindowFrame()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
                  ControlStyles.ResizeRedraw | ControlStyles.UserPaint |
@@ -706,14 +706,14 @@ internal sealed class AuroraWindowFrame : Control
     {
         e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
         var bounds = Rectangle.Inflate(ClientRectangle, -1, -1);
-        using var path = AuroraGeometry.CutPath(bounds, AuroraGeometry.CutDepth(bounds, 24, 4));
-        using var outer = new Pen(AuroraPalette.Border, 1f);
+        using var path = KeyflashGeometry.CutPath(bounds, KeyflashGeometry.CutDepth(bounds, 24, 4));
+        using var outer = new Pen(KeyflashPalette.Border, 1f);
         using var inner = new Pen(Color.FromArgb(48, 48, 48), 1f);
         e.Graphics.DrawPath(outer, path);
 
         var innerBounds = Rectangle.Inflate(bounds, -3, -3);
-        using var innerPath = AuroraGeometry.CutPath(innerBounds,
-            Math.Max(3, AuroraGeometry.CutDepth(bounds, 24, 4) - 1));
+        using var innerPath = KeyflashGeometry.CutPath(innerBounds,
+            Math.Max(3, KeyflashGeometry.CutDepth(bounds, 24, 4) - 1));
         e.Graphics.DrawPath(inner, innerPath);
     }
 
@@ -721,7 +721,7 @@ internal sealed class AuroraWindowFrame : Control
     {
         base.OnResize(e);
         var bounds = Rectangle.Inflate(ClientRectangle, -1, -1);
-        using var path = AuroraGeometry.CutPath(bounds, AuroraGeometry.CutDepth(bounds, 24, 4));
+        using var path = KeyflashGeometry.CutPath(bounds, KeyflashGeometry.CutDepth(bounds, 24, 4));
         using var outline = (GraphicsPath)path.Clone();
         using var pen = new Pen(Color.Black, 8f);
         outline.Widen(pen);
@@ -741,13 +741,13 @@ internal sealed class AuroraWindowFrame : Control
     }
 }
 
-internal static class MechaScribePainter
+internal static class KeyflashFramePainter
 {
     public static void Draw(Graphics graphics, Rectangle bounds)
     {
         graphics.SmoothingMode = SmoothingMode.AntiAlias;
-        using var pen = new Pen(AuroraPalette.Scribe);
-        using var strong = new Pen(AuroraPalette.ScribeStrong);
+        using var pen = new Pen(KeyflashPalette.EtchSoft);
+        using var strong = new Pen(KeyflashPalette.EtchStrong);
 
         graphics.DrawLines(pen, new Point[]
         {
